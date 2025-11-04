@@ -4,8 +4,12 @@
   "scripts": {
     "dev": "ts-node-dev --respawn src/app.ts"
   },
+  "type": "commonjs",
   "dependencies": {
-    "express": "^5.1.0"
+    "@prisma/client": "^6.18.0",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "prisma": "^6.18.0"
   },
   "devDependencies": {
     "@types/express": "^5.0.5",

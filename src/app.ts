@@ -1,15 +1,18 @@
 import express from "express";
+import dotenv from "dotenv";
 import productRoute from "./routes/product-route";
 import orderRoute from "./routes/order-route";
 
+dotenv.config();
+
 const app = express();
-const port = 12345;
+const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json());
 
 app.use("/api/v1/products", productRoute);
 app.use("/api/v1/orders", orderRoute);
 
-app.listen(port, () => {
-  console.log(` Server is running on port ${port}`);
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
 });
