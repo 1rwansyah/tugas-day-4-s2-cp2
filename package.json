@@ -2,7 +2,8 @@
   "name": "s2-day-1-checkpoint-1",
   "version": "1.0.0",
   "scripts": {
-    "dev": "ts-node-dev --respawn src/app.ts"
+    "dev": "ts-node-dev --respawn src/app.ts",
+    "seed": "ts-node src/seed.ts"
   },
   "type": "commonjs",
   "dependencies": {
