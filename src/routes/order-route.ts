@@ -1,11 +1,8 @@
-import express from "express";
-import { getOrders, addOrder, getOrdersSummary } from "../controllers/order-controller";
+import { Router } from "express";
+import { getOrders, addOrder } from "../controllers/order-controller";
 
-const router = express.Router();
-
+const router = Router();
 router.get("/", getOrders);
 router.post("/", addOrder);
-router.get("/summary", getOrdersSummary);
 
 export default router;
-

@@ -6,6 +6,7 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
 model User {
   id      Int     @id @default(autoincrement())
   name    String
@@ -14,11 +15,14 @@ model User {
 }
 
 model Product {
-  id      Int     @id @default(autoincrement())
-  name    String
-  price   Float
-  stock   Int
-  orders  Order[]
+  id         Int       @id @default(autoincrement())
+  name       String
+  price      Float
+  stock      Int
+  supplierId Int
+  orders     Order[]
+
+  supplier   Supplier  @relation(fields: [supplierId], references: [id])
 }
 
 model Order {
@@ -29,4 +33,10 @@ model Order {
 
   user      User     @relation(fields: [userId], references: [id])
   product   Product  @relation(fields: [productId], references: [id])
+}
+
+model Supplier {
+  id       Int       @id @default(autoincrement())
+  name     String
+  products Product[]
 }

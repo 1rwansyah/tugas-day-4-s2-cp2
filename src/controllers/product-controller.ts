@@ -4,7 +4,6 @@ import { prisma } from "../connection/client";
 export const getProducts = async (req: Request, res: Response) => {
   const { minPrice, maxPrice, sortBy, order, limit, offset } = req.query;
 
-  
   const where: any = {};
   if (minPrice || maxPrice) {
     where.price = {};
@@ -12,7 +11,6 @@ export const getProducts = async (req: Request, res: Response) => {
     if (maxPrice) where.price.lte = Number(maxPrice);
   }
 
-  
   const orderBy: any =
     sortBy && ["price", "stock", "name"].includes(sortBy as string)
       ? { [sortBy as string]: order === "desc" ? "desc" : "asc" }
@@ -27,6 +25,7 @@ export const getProducts = async (req: Request, res: Response) => {
       orderBy,
       take,
       skip,
+      include: { supplier: true },
     });
 
     res.status(200).json(products);
@@ -37,11 +36,15 @@ export const getProducts = async (req: Request, res: Response) => {
 };
 
 export const addProduct = async (req: Request, res: Response) => {
-  const { name, price, stock }: { name: string; price: number; stock?: number } = req.body;
+  const { name, price, stock, supplierId }: { name: string; price: number; stock?: number; supplierId: number } = req.body;
 
-  if (!name || price === undefined) {
-    return res.status(400).json({ message: "name and price are required" });
+  if (!name || price === undefined || !supplierId) {
+    return res.status(400).json({ message: "name, price, and supplierId are required" });
   }
+
+  // validasi supplier exist
+  const supplier = await prisma.supplier.findUnique({ where: { id: supplierId } });
+  if (!supplier) return res.status(404).json({ message: "Supplier not found" });
 
   try {
     const product = await prisma.product.create({
@@ -49,7 +52,9 @@ export const addProduct = async (req: Request, res: Response) => {
         name,
         price,
         stock: stock || 0,
+        supplierId,
       },
+      include: { supplier: true },
     });
     res.status(201).json(product);
   } catch (error) {
@@ -57,3 +62,5 @@ export const addProduct = async (req: Request, res: Response) => {
     res.status(500).json({ message: "Failed to create product" });
   }
 };
+
+
